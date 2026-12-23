@@ -63,6 +63,6 @@ Para validar manualmente en móvil: abrir la web por HTTPS, esperar a que indiqu
 
 ## Despliegue
 
-Repositorio privado por defecto. GitHub Pages gratuito requiere actualmente repositorio público, según la configuración de esta cuenta. No publicar ni cambiar visibilidad sin decisión del propietario. El mismo código puede servirse desde cualquier alojamiento HTTPS estático, sin backend.
+Repositorio público por decisión del propietario (23/12/2026). Aplicación publicada en [GitHub Pages](https://username498375.github.io/qinterval/) desde `main` / raíz, mediante Deploy from a branch. El mismo código puede servirse desde cualquier alojamiento HTTPS estático, sin backend.
 
 La aplicación solo realiza aritmética de fechas: no decide pautas clínicas, dosis ni adelantos/retrasos.
