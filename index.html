@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#124b56">
+  <meta name="description" content="Calculadora de intervalos de administración de tratamientos por semanas y días.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="QInterval">
+  <title>QInterval</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./core.js"></script>
+  <script defer src="./holidays.js"></script>
+  <script defer src="./i18n.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><img src="./icons/icon-192.png" width="40" height="40" alt=""><div><h1>QInterval</h1><p id="today"></p></div></div>
+      <div class="language" id="language" role="group" aria-label="Idioma">
+        <button type="button" class="lang" data-lang="es" aria-label="Español" title="Español" aria-pressed="true"><span class="flag flag-es" aria-hidden="true"></span><span class="lang-code">ES</span></button>
+        <button type="button" class="lang" data-lang="ca" aria-label="Català" title="Català" aria-pressed="false"><span class="flag flag-ca" aria-hidden="true"></span><span class="lang-code">CA</span></button>
+        <button type="button" class="lang" data-lang="en" aria-label="English" title="English" aria-pressed="false"><span class="flag flag-en" aria-hidden="true"></span><span class="lang-code">EN</span></button>
+      </div>
+    </header>
+    <div class="mode" id="mode" role="group" aria-label="Modo de cálculo">
+      <button type="button" data-mode="elapsed" aria-pressed="true" data-i18n="elapsed">Tiempo transcurrido</button>
+      <button type="button" data-mode="next" aria-pressed="false" data-i18n="next">Próxima dosis</button>
+    </div>
+    <div class="workspace">
+      <section class="controls">
+        <div id="elapsed-panel">
+          <div class="field-row">
+            <label for="date-input" data-i18n="lastDate">Última dosis</label>
+            <input id="date-input" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="DD/MM" maxlength="10" aria-label="Fecha (DD/MM o DD/MM/AAAA)" aria-describedby="date-error">
+          </div>
+          <div class="months" id="months" role="group" aria-label="Seleccionar mes"></div>
+          <p id="date-error" class="error" role="alert" hidden></p>
+        </div>
+        <div id="next-panel" hidden>
+          <h2 data-i18n="interval">Intervalo de tratamiento</h2>
+          <div class="presets" id="presets" role="group" aria-label="Intervalos habituales"></div>
+          <div class="field-row custom-field">
+            <label for="interval-input" data-i18n="custom">Personalizado</label>
+            <div class="q-input"><span aria-hidden="true">Q</span><input id="interval-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="12+3" maxlength="12" aria-label="Intervalo en semanas y días" aria-describedby="interval-error"></div>
+          </div>
+          <p id="interval-error" class="error" role="alert" hidden></p>
+        </div>
+        <section id="result" class="result" aria-live="polite" aria-atomic="true" data-state="empty">
+          <div id="result-label" class="result-label"></div>
+          <div id="result-main" class="result-main">—</div>
+          <div id="result-detail" class="result-detail"></div>
+          <div id="result-extra" class="result-extra" hidden></div>
+          <div id="result-holiday" class="result-holiday" hidden></div>
+        </section>
+      </section>
+      <section class="calendar-panel" id="calendar-panel" aria-labelledby="calendar-title">
+        <div class="calendar-head"><h2 id="calendar-title"></h2></div>
+        <div class="weekdays" id="weekdays" aria-hidden="true"></div>
+        <div class="calendar" id="calendar" role="group" aria-label="Calendario"></div>
+        <div class="legend">
+          <span><i class="legend-selected"></i><span id="legend-selection" data-i18n="selected">Fecha seleccionada</span></span>
+          <span><i class="legend-today"></i><span data-i18n="today">Hoy</span></span>
+          <span><i class="legend-national"></i><span data-i18n="national">Festivo nacional</span></span>
+          <span><i class="legend-regional"></i><span data-i18n="regional">Festivo de Cataluña</span></span>
+        </div>
+        <ul class="holiday-list" id="holiday-list" aria-label="Festivos"></ul>
+        <p id="holiday-note" class="calendar-note" hidden></p>
+      </section>
+    </div>
+    <footer>
+      <div class="footer-main"><span class="version">v0.1.0</span><span id="offline" class="offline" hidden></span><button type="button" id="install" class="install" hidden data-i18n="install">Instalar</button></div>
+      <details><summary data-i18n="holidayInfo">Festivos de España y Cataluña · 2025–2027</summary><p data-i18n="municipality">Sin festivos municipales ni la excepción de Aran.</p><p data-i18n="privacy">Sin datos de pacientes ni conexión necesaria tras la primera carga.</p></details>
+    </footer>
+    <noscript>Activa JavaScript para usar QInterval. / Activa JavaScript per utilitzar QInterval. / Enable JavaScript to use QInterval.</noscript>
+  </main>
+</body>
+</html>
